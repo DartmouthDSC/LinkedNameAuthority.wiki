@@ -8,3 +8,4 @@ https://github.com/duke-libraries/ddr-models
 - Their Collection class is actually an AdminPolicy. 
 
 ##Stanford
+https://github.com/sul-dlss/hydrus
