@@ -3,7 +3,6 @@
 
 ## org A -> historic org A
 1. copy over memberships, people, resulted_from, hr_id, alt_label, label, begin_date, kind, hinman_box to historic A
-(potentially also copy over sub_organization and super_organization)
 2. add end_date to historic A
 3. recursively serialize org:subOrganizationOf relationships for A up to root and hasSubOrganization relationship up to the last child organization.
 4. add serialization to historic A
@@ -20,14 +19,11 @@
 4. Search for people, who's primary organization is A, for each person
   - if the person has no active memberships, person should stay with historic org
   - if the person has an active membership related to A, then then the person should move to B
-  - if the person has an active membership related to C (completely separate org), its primary org should be set to C. (if there are multiple active memberships, just pick the first).
+  - if the person has an active membership related to C, its primary org should be set to C. (if there are multiple active memberships, just pick the first).
 5. migrate accounts from A to B
-6. add lna:wasActive interval to A
-7. recursively serialize org:subOrganizationOf relationships for A up to root
-8. add lna:historicPlacement to A, store serialization in it
-9. copy org:suborganizationOf and org:hasSubOrganization from A to B. (A should have no relationships left at this point, other than to changeEvents and Memberships that are no longer active)
-10. make A a historic org (following instruction above)
-10. set ChangeEvent relationships to A and B
+6. copy org:suborganizationOf and org:hasSubOrganization from A to B.
+7. make A a historic org (following instruction above)
+8. set ChangeEvent relationships to A and B
 
 
 ##org A -> org B & org C
