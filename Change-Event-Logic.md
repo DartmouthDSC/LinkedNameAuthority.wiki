@@ -1,5 +1,5 @@
 #Org Change Event Logic:
-(In all these examples org A is active)
+(In all these examples org A is active, unless otherwise stated.)
 
 ## org A -> historic org A
 1. copy over memberships, people, resulted_from, hr_id, alt_label, label, begin_date, kind, hinman_box to historic A
@@ -7,10 +7,12 @@
 3. recursively serialize org:subOrganizationOf relationships for A up to root and hasSubOrganization relationship up to the last child organization.
 4. add serialization to historic A
 5. add changed_by change event (if needed) to historic A
-6. destroy a
+6. destroy a (potentially need to remove all other relationships before destroying.)
 
 ##org A -> org B
-1. Create ChangeEvent
+1. Create ChangeEvent by:
+   - using org B's resulted_from change event
+   - creating new change_event based on date and description
 2. Create org B
 3. Search org:Memberships for org:organization relationships to A
   - QUESTION: What does "having an end date" mean? That an end date is set and the day is before or on Today's date?
@@ -24,6 +26,14 @@
 6. copy org:suborganizationOf and org:hasSubOrganization from A to B.
 7. make A a historic org (following instruction above)
 8. set ChangeEvent relationships to A and B
+
+##historic org A -> org B
+1. Create ChangeEvent by:
+   - using org A's changed_by change event
+   - using org B's resulted_from change event
+   - creating new change_event based on date and description
+2. create org B (if not yet created)
+3. set ChangeEvent relationships to A and B
 
 
 ##org A -> org B & org C
