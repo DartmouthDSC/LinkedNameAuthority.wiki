@@ -1,5 +1,3 @@
-#Org Change Event:
-
 ### A change event should be trigged when:
 - creation of an org
 - destruction of an org, assuming it turns into a new org
@@ -13,7 +11,7 @@
 - accounts are added or removed
 - people are added or removed
 
-## Pseudo Code Examples
+# Pseudo Code Examples
 (In all these examples org A is active, unless otherwise stated.)
 
 ### org A -> historic org A
