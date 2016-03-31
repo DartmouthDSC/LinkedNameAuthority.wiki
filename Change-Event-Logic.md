@@ -1,13 +1,13 @@
 #Org Change Event:
 
-## A Change Event should be trigged when
-- Creation
-- Destruction, assuming it turns into a new org
-- Mergers
+### A change event should be trigged when:
+- creation of an org
+- destruction of an org, assuming it turns into a new org
+- mergers
 - super orgs changes (potentially)
 - sub orgs changes (potentially)
 
-## A Change Event should NOT be trigged when
+### A change event should NOT be trigged when:
 - changes are made to the label, alt_label, start_date, po_box, purpose
 - memberships are added or removed
 - accounts are added or removed
