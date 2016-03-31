@@ -12,7 +12,7 @@
 - people are added or removed
 
 # Pseudo Code Examples
-(In all these examples org A is active, unless otherwise stated.)
+(In all these examples orgs are active, unless otherwise stated.)
 
 ### org A -> historic org A
 1. copy over memberships, people, resulted_from, hr_id, alt_label, label, begin_date, kind, hinman_box to historic A
