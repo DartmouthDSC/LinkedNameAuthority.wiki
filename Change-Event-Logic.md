@@ -1,7 +1,22 @@
-#Org Change Event Logic:
+#Org Change Event:
+
+## A Change Event should be trigged when
+- Creation
+- Destruction, assuming it turns into a new org
+- Mergers
+- super orgs changes (potentially)
+- sub orgs changes (potentially)
+
+## A Change Event should NOT be trigged when
+- changes are made to the label, alt_label, start_date, po_box, purpose
+- memberships are added or removed
+- accounts are added or removed
+- people are added or removed
+
+## Pseudo Code Examples
 (In all these examples org A is active, unless otherwise stated.)
 
-## org A -> historic org A
+### org A -> historic org A
 1. copy over memberships, people, resulted_from, hr_id, alt_label, label, begin_date, kind, hinman_box to historic A
 2. add end_date to historic A
 3. recursively serialize org:subOrganizationOf relationships for A up to root and hasSubOrganization relationship up to the last child organization.
@@ -9,7 +24,7 @@
 5. add changed_by change event (if needed) to historic A
 6. destroy a (potentially need to remove all other relationships before destroying.)
 
-##org A -> org B
+###org A -> org B
 1. Create ChangeEvent by:
    - using org B's resulted_from change event
    - creating new change_event based on date and description
@@ -27,7 +42,7 @@
 7. make A a historic org (following instruction above)
 8. set ChangeEvent relationships to A and B
 
-##historic org A -> org B
+###historic org A -> org B
 1. Create ChangeEvent by:
    - using org A's changed_by change event
    - using org B's resulted_from change event
@@ -36,21 +51,21 @@
 3. set ChangeEvent relationships to A and B
 
 
-##org A -> org B & org C
+###org A -> org B & org C
 
 1. create ChangeEvent
 2. create org B & C
 3. set primary child org, either B or C.
 4. search org:Memberships for org:organization relationships to A
    - if they have an end date on their org:memberDuring, leave them alone
-- if they do not have an end date, change org:organziation relationship from A to primary child org
+   - if they do not have an end date, change org:organziation relationship from A to primary child org
 add lna:wasActive interval to A
 recursively serialize org:subOrganizationOf relationships for A up to root
 add lna:historicPlacement to A, store serialization in it
 migrate org:suborganizationOf and org:hasSubOrganization from A to primary child org. (A should have no relationships left at this point, other than to changeEvents and Memberships that are no longer active)
 set ChangeEvent relationships to A, B, and C
 
-##org A & org B -> org C
+###org A & org B -> org C
 
 create ChangeEvent
 create org C
