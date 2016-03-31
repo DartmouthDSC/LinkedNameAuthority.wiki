@@ -1,6 +1,6 @@
 ### A change event should be trigged when:
-- creation of an org
-- destruction of an org, assuming it turns into a new org
+- an org is created
+- an org is destroyed, assuming it turns into a new org
 - mergers
 - super orgs changes (potentially)
 - sub orgs changes (potentially)
