@@ -2,8 +2,6 @@
 - an org is created
 - an org is destroyed, assuming it turns into a new org
 - mergers
-- super orgs changes (potentially)
-- sub orgs changes (potentially)
 
 ### A change event should NOT be trigged when:
 - changes are made to the label, alt_label, start_date, po_box, purpose
