@@ -26,7 +26,7 @@
    - creating new change_event based on date and description
 2. Create org B
 3. Search org:Memberships for org:organization relationships to A
-  - QUESTION: What does "having an end date" mean? That an end date is set and the day is before or on Today's date?
+  - Having an end date means that end date is set and is before or on Today's date
   - if they have an end date on their org:memberDuring, leave them alone 
   - if they do not have an end date, change org:organziation relationship from A to B
 4. Search for people, who's primary organization is A, for each person
